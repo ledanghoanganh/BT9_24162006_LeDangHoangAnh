@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout-simple :: head('Không có quyền truy cập')}"></head>
+<body class="d-flex flex-column min-vh-100">
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <main class="vh-auth-stage flex-grow-1 d-flex align-items-center justify-content-center p-3 p-md-4">
+        <div class="card vh-auth-card border-0 text-center" style="width: 100%; max-width: 460px;">
+            <div class="card-body p-4 p-md-5">
+                <div class="mx-auto mb-3 text-danger" style="font-size: 3rem;">
+                    <i class="fa fa-shield-halved"></i>
+                </div>
+                <h4 class="fw-bold mb-2">403 - Không có quyền truy cập</h4>
+                <p class="text-muted small mb-4">Tài khoản của bạn không được cấp quyền truy cập chức năng này.</p>
+                <a th:href="@{/home}" class="btn btn-primary rounded-pill px-4 fw-semibold">
+                    <i class="fa fa-home me-1"></i> Về trang chủ
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

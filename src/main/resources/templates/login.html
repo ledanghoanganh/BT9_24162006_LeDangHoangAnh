@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout-simple :: head('Đăng nhập')}"></head>
+<body class="d-flex flex-column min-vh-100">
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <main class="vh-auth-stage flex-grow-1 d-flex align-items-center justify-content-center p-3 p-md-4">
+        <div class="card vh-auth-card border-0" style="width: 100%; max-width: 420px;">
+            <div class="card-body p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <div class="vh-title-icon vh-icon-indigo mx-auto mb-3" style="width:54px;height:54px;font-size:1.4rem;">
+                        <i class="fa fa-play-circle"></i>
+                    </div>
+                    <h4 class="fw-bold mb-1">Đăng Nhập Hệ Thống</h4>
+                    <p class="text-muted small mb-0">Đăng nhập bằng Email (Spring Security 7)</p>
+                </div>
+
+                <div class="alert alert-danger py-2 mb-3 small border-0" th:if="${param.error}">
+                    <i class="fa fa-exclamation-circle me-1"></i> Email hoặc mật khẩu không đúng (hoặc tài khoản chưa được kích hoạt).
+                </div>
+                <div class="alert alert-success py-2 mb-3 small border-0" th:if="${param.verified}">
+                    <i class="fa fa-check-circle me-1"></i> Xác thực tài khoản thành công. Hãy đăng nhập.
+                </div>
+                <div class="alert alert-success py-2 mb-3 small border-0" th:if="${param.reset}">
+                    <i class="fa fa-check-circle me-1"></i> Đổi mật khẩu thành công. Hãy đăng nhập.
+                </div>
+                <div class="alert alert-success py-2 mb-3 small border-0" th:if="${param.logout}">
+                    <i class="fa fa-sign-out-alt me-1"></i> Bạn đã đăng xuất thành công.
+                </div>
+                <div class="alert alert-danger py-2 mb-3 small border-0" th:if="${alert != null}">
+                    <i class="fa fa-exclamation-circle me-1"></i> [[${alert}]]
+                </div>
+
+                <form th:action="@{/login}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Email</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted"><i class="fa fa-envelope"></i></span>
+                            <input type="email" name="email" class="form-control" placeholder="Nhập địa chỉ email" required autofocus>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Mật khẩu</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted"><i class="fa fa-lock"></i></span>
+                            <input type="password" name="password" class="form-control" placeholder="Nhập mật khẩu" required>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end align-items-center mb-4 small">
+                        <a th:href="@{/forgot-password}" class="text-decoration-none fw-medium">Quên mật khẩu?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary rounded-pill w-100 py-2 fw-semibold mb-3">
+                        <i class="fa fa-sign-in-alt me-1"></i> Đăng nhập
+                    </button>
+
+                    <div class="text-center small text-muted">
+                        Chưa có tài khoản? <a th:href="@{/register}" class="fw-semibold text-decoration-none">Đăng ký ngay</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
