@@ -87,7 +87,7 @@ Sao chép `.env.example` thành `.env` ở thư mục gốc (ngang cấp `pom.xm
 ```bash
 mvn spring-boot:run
 ```
-Hoặc chạy class `com.hoanganh.baitap3.Baitap3Application` trong IDE.
+Hoặc chạy class `com.hoanganh.baitap9.Baitap9Application` trong IDE.
 
 Truy cập:
 - Trang đăng nhập: `http://localhost:8080/login`
@@ -102,7 +102,7 @@ Chạy lệnh:
 ```bash
 mvn test
 ```
-Bộ test gồm **8 test cases** trong `Baitap3ApplicationTests` và `SecurityLoginTests`:
+Bộ test gồm **8 test cases** trong `Baitap9ApplicationTests` và `SecurityLoginTests`:
 1. `contextLoads`: Kiểm tra context Spring Boot khởi động thành công.
 2. `dataInitializerSeedsRolesAndAdminUserAndSyncsLegacyUser`: Kiểm tra seed `ROLE_ADMIN`, `ROLE_MANAGER`, `ROLE_USER`, tạo `admin@videohub.vn` và kiểm tra `UserMapper.toDto(...)`.
 3. `loginPageRendersWithoutDialectAndContainsEmailFieldAndCsrf`: `GET /login` trả về `200`, có `name="email"`, `name="password"`, `name="_csrf"`.
