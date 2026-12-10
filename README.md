@@ -62,20 +62,29 @@ Dự án **VideoHub** tích hợp **Spring Security 7** kết hợp **MapStruct*
 
 | Loại tài khoản | Email đăng nhập | Mật khẩu | Vai trò | Ghi chú |
 | :--- | :--- | :--- | :--- | :--- |
-| **Admin mẫu (tự seed)** | `admin@videohub.vn` | `123456` | `ROLE_ADMIN` | Do `DataInitializer` tự tạo khi khởi động nếu chưa có. Có thể đổi qua biến `ADMIN_EMAIL`, `ADMIN_PASSWORD` trong `.env`. |
+| **Admin mẫu (tự seed)** | `admin@videohub.vn` | `123456` | `ROLE_ADMIN` | Có nút tự điền ngay trên trang `/login`. |
+| **Manager mẫu (tự seed)** | `manager01@videohub.vn` | `123456` | `ROLE_MANAGER` | Có nút tự điền ngay trên trang `/login`. |
+| **User mẫu (tự seed)** | `user01@gmail.com` | `123456` | `ROLE_USER` | Có nút tự điền ngay trên trang `/login`. |
 | **Tài khoản MySQL có sẵn** | Email của user trong bảng `users` | Mật khẩu hiện tại của user đó | Theo `roleid` (`1`: `ROLE_ADMIN`, `2`: `ROLE_MANAGER`, khác: `ROLE_USER`) | `DataInitializer` tự động gán `role_id` từ `roleid` cũ và tự hash BCrypt nếu mật khẩu cũ còn dạng plain-text. |
 | **Tài khoản User mới** | Email bạn đăng ký tại `/register` | Mật khẩu bạn đặt | `ROLE_USER` | Cần xác thực OTP qua email tại `/verify-otp` trước khi đăng nhập. |
 
+> Trang `/login` có sẵn các nút **Tài khoản test nhanh** ngay dưới dòng *"Chưa có tài khoản? Đăng ký ngay"* — bấm vào để tự động điền Email và Mật khẩu.
+> Ngoài ra hệ thống hỗ trợ phát và tải lên cả **link YouTube** (`youtube.com/watch?v=...`, `youtu.be/...`) lẫn **file `.mp4` upload từ máy**.
+
 ---
 
-## 4. Hướng dẫn cấu hình & chạy ứng dụng
+## 4. Hướng dẫn cấu hình, import Database & chạy ứng dụng
 
 ### Yêu cầu môi trường
 - **JDK 21**
 - **Maven** (hoặc chạy trực tiếp từ STS / Eclipse / IntelliJ)
 - **MySQL Server**
 
-### Bước 1: Tạo file `.env`
+### Bước 1: Import Database (tùy chọn cho người chấm điểm)
+- Chạy `database/schema.sql` để tạo database `BanHang` và các bảng (`roles`, `users`, `categories`, `videos`).
+- Chạy `database/seed_data.sql` để nạp sẵn 3 tài khoản mẫu (`admin@videohub.vn`, `manager01@videohub.vn`, `user01@gmail.com`), 4 danh mục và 6 video YouTube mẫu.
+
+### Bước 2: Tạo file `.env`
 Sao chép `.env.example` thành `.env` ở thư mục gốc (ngang cấp `pom.xml`) và điền thông tin phù hợp với máy của bạn:
 
 - `DB_URL`, `DB_USER`, `DB_PASSWORD` (kết nối MySQL)

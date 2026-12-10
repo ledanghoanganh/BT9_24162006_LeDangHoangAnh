@@ -60,9 +60,10 @@
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">File Video .mp4 (Đang dùng: <code>[[${video.videoPath}]]</code>):</label>
+                    <label class="form-label fw-semibold">File Video .mp4 hoặc Link YouTube (Đang dùng: <code>[[${video.videoPath}]]</code>):</label>
                     <input type="file" name="videoFile" class="form-control" accept="video/mp4,video/*">
-                    <div class="form-text">Tải lên video mới nếu muốn thay thế video hiện tại.</div>
+                    <div class="form-text">Tải lên video mới hoặc dán link YouTube / URL .mp4 mới:</div>
+                    <input type="text" name="videoPathUrl" class="form-control mt-1" th:value="${video.videoPath}" placeholder="https://www.youtube.com/watch?v=...">
                 </div>
 
                 <div class="mb-3">

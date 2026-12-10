@@ -129,18 +129,20 @@ public class UserVideoController {
         }
 
         try {
-            if (posterFile != null && !posterFile.isEmpty()) {
-                video.setPoster(fileStorageService.storeFile(posterFile, "poster_", ".png"));
-            } else if (posterUrl != null && !posterUrl.isBlank()) {
-                video.setPoster(posterUrl.trim());
-            } else {
-                video.setPoster("https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500");
-            }
-
             if (videoFile != null && !videoFile.isEmpty()) {
                 video.setVideoPath(fileStorageService.storeFile(videoFile, "vid_", ".mp4"));
             } else {
                 video.setVideoPath((videoPathUrl != null && !videoPathUrl.isBlank()) ? videoPathUrl.trim() : "sample.mp4");
+            }
+
+            if (posterFile != null && !posterFile.isEmpty()) {
+                video.setPoster(fileStorageService.storeFile(posterFile, "poster_", ".png"));
+            } else if (posterUrl != null && !posterUrl.isBlank()) {
+                video.setPoster(posterUrl.trim());
+            } else if (video.isYoutubeVideo()) {
+                video.setPoster(video.getYoutubeThumbnailUrl());
+            } else {
+                video.setPoster("https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500");
             }
         } catch (Exception e) {
             model.addAttribute("error", "Lỗi lưu file: " + e.getMessage());
@@ -171,6 +173,7 @@ public class UserVideoController {
             @RequestParam(value = "description", required = false) String description,
             @RequestParam(value = "categoryId", required = false) Integer categoryId,
             @RequestParam(value = "posterUrl", required = false) String posterUrl,
+            @RequestParam(value = "videoPathUrl", required = false) String videoPathUrl,
             @RequestParam(value = "posterFile", required = false) MultipartFile posterFile,
             @RequestParam(value = "videoFile", required = false) MultipartFile videoFile,
             HttpSession session,
@@ -197,13 +200,18 @@ public class UserVideoController {
         video.setCategory(cat);
 
         try {
+            if (videoFile != null && !videoFile.isEmpty()) {
+                video.setVideoPath(fileStorageService.storeFile(videoFile, "vid_", ".mp4"));
+            } else if (videoPathUrl != null && !videoPathUrl.isBlank()) {
+                video.setVideoPath(videoPathUrl.trim());
+            }
+
             if (posterFile != null && !posterFile.isEmpty()) {
                 video.setPoster(fileStorageService.storeFile(posterFile, "poster_", ".png"));
             } else if (posterUrl != null && !posterUrl.isBlank()) {
                 video.setPoster(posterUrl.trim());
-            }
-            if (videoFile != null && !videoFile.isEmpty()) {
-                video.setVideoPath(fileStorageService.storeFile(videoFile, "vid_", ".mp4"));
+            } else if (video.isYoutubeVideo() && (video.getPoster() == null || video.getPoster().isBlank())) {
+                video.setPoster(video.getYoutubeThumbnailUrl());
             }
         } catch (Exception e) {
             model.addAttribute("error", "Lỗi cập nhật file: " + e.getMessage());

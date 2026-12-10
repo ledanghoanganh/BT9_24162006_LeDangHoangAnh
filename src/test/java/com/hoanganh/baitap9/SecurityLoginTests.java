@@ -11,7 +11,11 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Date;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -87,7 +91,40 @@ class SecurityLoginTests {
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("name=\"email\"")))
                 .andExpect(content().string(containsString("name=\"password\"")))
-                .andExpect(content().string(containsString("name=\"_csrf\"")));
+                .andExpect(content().string(containsString("name=\"_csrf\"")))
+                .andExpect(content().string(containsString("fillTestAccount('admin@videohub.vn', '123456')")))
+                .andExpect(content().string(containsString("fillTestAccount('manager01@videohub.vn', '123456')")))
+                .andExpect(content().string(containsString("fillTestAccount('user01@gmail.com', '123456')")));
+    }
+
+    @Test
+    void databaseSchemaAndSeedSqlExistWithValidBcryptHash() throws Exception {
+        Path schemaPath = Path.of("database", "schema.sql");
+        Path seedPath = Path.of("database", "seed_data.sql");
+        assertThat(Files.exists(schemaPath)).isTrue();
+        assertThat(Files.exists(seedPath)).isTrue();
+
+        String seedSql = Files.readString(seedPath);
+        Matcher m = Pattern.compile("\\$2a\\$10\\$[A-Za-z0-9./]{53}").matcher(seedSql);
+        assertThat(m.find()).isTrue();
+        assertThat(passwordEncoder.matches("123456", m.group())).isTrue();
+    }
+
+    @Test
+    void loginWithManagerAndUserEmailRedirectsCorrectly() throws Exception {
+        mockMvc.perform(post("/login")
+                        .param("email", "manager01@videohub.vn")
+                        .param("password", "123456")
+                        .with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/admin/categories/searchpaginated"));
+
+        mockMvc.perform(post("/login")
+                        .param("email", "user01@gmail.com")
+                        .param("password", "123456")
+                        .with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/home"));
     }
 
     @Test

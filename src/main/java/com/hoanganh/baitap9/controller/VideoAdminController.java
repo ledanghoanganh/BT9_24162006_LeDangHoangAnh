@@ -84,18 +84,20 @@ public class VideoAdminController {
         }
 
         try {
-            if (posterFile != null && !posterFile.isEmpty()) {
-                video.setPoster(fileStorageService.storeFile(posterFile, "poster_", ".png"));
-            } else if (posterUrl != null && !posterUrl.isBlank()) {
-                video.setPoster(posterUrl.trim());
-            } else {
-                video.setPoster("default-video.png");
-            }
-
             if (videoFile != null && !videoFile.isEmpty()) {
                 video.setVideoPath(fileStorageService.storeFile(videoFile, "vid_", ".mp4"));
             } else {
                 video.setVideoPath((videoPathUrl != null && !videoPathUrl.isBlank()) ? videoPathUrl.trim() : "sample.mp4");
+            }
+
+            if (posterFile != null && !posterFile.isEmpty()) {
+                video.setPoster(fileStorageService.storeFile(posterFile, "poster_", ".png"));
+            } else if (posterUrl != null && !posterUrl.isBlank()) {
+                video.setPoster(posterUrl.trim());
+            } else if (video.isYoutubeVideo()) {
+                video.setPoster(video.getYoutubeThumbnailUrl());
+            } else {
+                video.setPoster("default-video.png");
             }
         } catch (Exception e) {
             model.addAttribute("error", "Lỗi lưu file: " + e.getMessage());
@@ -125,6 +127,7 @@ public class VideoAdminController {
             @RequestParam(value = "active", defaultValue = "1") int active,
             @RequestParam(value = "categoryId", required = false) Integer categoryId,
             @RequestParam(value = "posterUrl", required = false) String posterUrl,
+            @RequestParam(value = "videoPathUrl", required = false) String videoPathUrl,
             @RequestParam(value = "posterFile", required = false) MultipartFile posterFile,
             @RequestParam(value = "videoFile", required = false) MultipartFile videoFile,
             Model model) {
@@ -145,13 +148,18 @@ public class VideoAdminController {
             video.setCategory(categoryId != null ? categoryService.findById(categoryId) : null);
 
             try {
+                if (videoFile != null && !videoFile.isEmpty()) {
+                    video.setVideoPath(fileStorageService.storeFile(videoFile, "vid_", ".mp4"));
+                } else if (videoPathUrl != null && !videoPathUrl.isBlank()) {
+                    video.setVideoPath(videoPathUrl.trim());
+                }
+
                 if (posterFile != null && !posterFile.isEmpty()) {
                     video.setPoster(fileStorageService.storeFile(posterFile, "poster_", ".png"));
                 } else if (posterUrl != null && !posterUrl.isBlank()) {
                     video.setPoster(posterUrl.trim());
-                }
-                if (videoFile != null && !videoFile.isEmpty()) {
-                    video.setVideoPath(fileStorageService.storeFile(videoFile, "vid_", ".mp4"));
+                } else if (video.isYoutubeVideo() && (video.getPoster() == null || video.getPoster().isBlank() || "default-video.png".equals(video.getPoster()))) {
+                    video.setPoster(video.getYoutubeThumbnailUrl());
                 }
             } catch (Exception e) {
                 model.addAttribute("error", "Lỗi cập nhật file: " + e.getMessage());

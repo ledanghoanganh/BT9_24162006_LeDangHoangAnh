@@ -132,12 +132,18 @@
             <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
                 <div class="col" th:each="vid : ${latestVideos}">
                     <div class="vh-video-card h-100 d-flex flex-column">
-                        <a th:href="@{/video/detail(id=${vid.videoId})}" class="vh-video-thumb-wrap d-block">
+                        <a th:href="@{/video/detail(id=${vid.videoId})}" class="vh-video-thumb-wrap d-block position-relative">
                             <img th:if="${vid.poster != null and vid.poster.startsWith('http')}"
                                  th:src="${vid.poster}" th:alt="${vid.title}">
                             <img th:unless="${vid.poster != null and vid.poster.startsWith('http')}"
                                  th:src="@{/image(fname=${vid.poster})}" th:alt="${vid.title}"
                                  onerror="this.onerror=null;this.src='/images/avatar-placeholder.svg';">
+                            <span th:if="${vid.youtubeVideo}" class="badge bg-danger position-absolute top-0 end-0 m-2 shadow-sm">
+                                <i class="fa-brands fa-youtube me-1"></i>YouTube
+                            </span>
+                            <span th:unless="${vid.youtubeVideo}" class="badge bg-dark bg-opacity-75 position-absolute top-0 end-0 m-2 shadow-sm">
+                                <i class="fa fa-film me-1"></i>MP4
+                            </span>
                         </a>
                         <div class="p-3 d-flex flex-column flex-grow-1">
                             <h6 class="fw-bold mb-2" style="height: 42px; overflow: hidden; line-height: 1.35;">

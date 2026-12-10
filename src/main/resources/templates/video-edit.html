@@ -56,6 +56,13 @@
                     </div>
 
                     <div class="mb-3">
+                        <label class="form-label fw-semibold"><i class="fa fa-video me-1"></i> File Video (.mp4) hoặc Link YouTube (Đang dùng: <code>[[${video.videoPath}]]</code>):</label>
+                        <input type="file" name="videoFile" class="form-control" accept="video/mp4,video/*">
+                        <small class="text-muted">Hoặc dán link YouTube / URL .mp4 mới:</small>
+                        <input type="text" name="videoPathUrl" class="form-control mt-1" th:value="${video.videoPath}" placeholder="https://www.youtube.com/watch?v=...">
+                    </div>
+
+                    <div class="mb-3">
                         <label class="form-label fw-semibold">Chuyên mục:</label>
                         <select name="categoryId" class="form-select">
                             <option value="">-- Chọn danh mục (Không bắt buộc) --</option>
