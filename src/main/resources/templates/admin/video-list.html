@@ -72,18 +72,21 @@
                             <span th:unless="${v.active == 1}" class="vh-badge vh-badge-slate">Tạm khóa</span>
                         </td>
                         <td class="text-end">
-                            <a th:href="@{/video/detail(id=${v.videoId})}" target="_blank"
-                               class="btn btn-sm btn-outline-success vh-icon-btn me-1" title="Phát video">
-                                <i class="fa fa-play"></i>
+                            <a th:href="@{/video/detail(id=${v.videoId})}" target="_blank" rel="noopener noreferrer"
+                               class="btn btn-sm btn-outline-success vh-icon-btn me-1" title="Phát video"
+                               th:attr="aria-label=${'Phát video ' + v.title}">
+                                <i class="fa fa-play" aria-hidden="true"></i>
                             </a>
                             <a th:href="@{/admin/video/edit(id=${v.videoId})}"
-                               class="btn btn-sm btn-outline-primary vh-icon-btn me-1" title="Sửa">
-                                <i class="fa fa-pencil"></i>
+                               class="btn btn-sm btn-outline-primary vh-icon-btn me-1" title="Sửa video"
+                               th:attr="aria-label=${'Sửa video ' + v.title}">
+                                <i class="fa fa-pencil" aria-hidden="true"></i>
                             </a>
                             <a th:href="@{/admin/video/delete(id=${v.videoId})}"
-                               class="btn btn-sm btn-outline-danger vh-icon-btn" title="Xóa"
-                               onclick="return confirm('Bạn chắc chắn muốn xóa video này?');">
-                                <i class="fa fa-trash"></i>
+                               class="btn btn-sm btn-outline-danger vh-icon-btn" title="Xóa video"
+                               th:attr="aria-label=${'Xóa video ' + v.title}"
+                               data-vh-confirm="Bạn chắc chắn muốn xóa video này?">
+                                <i class="fa fa-trash" aria-hidden="true"></i>
                             </a>
                         </td>
                     </tr>

@@ -10,7 +10,7 @@
     <div class="vh-page-header">
         <div class="vh-title-group">
             <div class="vh-title-icon vh-icon-rose">
-                <i class="fa fa-play-circle"></i>
+                <i class="fa fa-play-circle" aria-hidden="true"></i>
             </div>
             <div>
                 <h1 class="vh-page-title">
@@ -21,59 +21,70 @@
                 </p>
             </div>
         </div>
-        <div class="d-flex align-items-center gap-2">
+        <div class="d-flex flex-wrap align-items-center gap-2">
             <a th:if="${session.account != null}" th:href="@{/video/upload}" class="btn btn-primary rounded-pill px-3 fw-semibold">
-                <i class="fa fa-upload me-1"></i> Upload Video Mới
+                <i class="fa fa-upload me-1" aria-hidden="true"></i> Upload Video Mới
             </a>
-            <a th:if="${session.account == null}" th:href="@{/login}" class="btn btn-warning rounded-pill px-3 fw-semibold">
-                <i class="fa fa-sign-in-alt me-1"></i> Đăng nhập để Upload
+            <a th:if="${session.account == null}" th:href="@{/login}" class="btn vh-btn-rose rounded-pill px-3 fw-semibold">
+                <i class="fa fa-sign-in-alt me-1" aria-hidden="true"></i> Đăng nhập để Upload
             </a>
             <a th:href="@{/home}" class="btn btn-outline-secondary rounded-pill px-3">
-                <i class="fa fa-arrow-left me-1"></i> Về Trang chủ
+                <i class="fa fa-arrow-left me-1" aria-hidden="true"></i> Về Trang chủ
             </a>
         </div>
     </div>
 
     <div class="card vh-card text-center py-5" th:if="${videoList == null or videoList.isEmpty()}">
         <div class="card-body">
-            <i class="fa fa-video fa-3x text-muted mb-3 d-block opacity-50"></i>
-            <h4 class="fw-bold text-secondary">Bạn chưa có video nào</h4>
+            <i class="fa fa-video fa-3x text-muted mb-3 d-block opacity-50" aria-hidden="true"></i>
+            <h2 class="h4 fw-bold text-secondary">Bạn chưa có video nào</h2>
             <p class="text-muted mb-4">Hãy tải lên video đầu tiên của bạn để chia sẻ đến mọi người!</p>
             <a th:if="${session.account != null}" th:href="@{/video/upload}" class="btn btn-primary rounded-pill px-4 py-2">
-                <i class="fa fa-upload me-1"></i> Tải lên Video ngay bây giờ
+                <i class="fa fa-upload me-1" aria-hidden="true"></i> Tải lên Video ngay bây giờ
             </a>
         </div>
     </div>
 
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-4" th:if="${videoList != null and !videoList.isEmpty()}">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-4 vh-stagger-grid" th:if="${videoList != null and !videoList.isEmpty()}">
         <div class="col" th:each="vid : ${videoList}">
             <div class="vh-video-card h-100 d-flex flex-column">
-                <a th:href="@{/video/detail(id=${vid.videoId})}" class="vh-video-thumb-wrap d-block">
+                <a th:href="@{/video/detail(id=${vid.videoId})}" class="vh-video-thumb-wrap d-block position-relative"
+                   th:attr="aria-label=${'Xem video ' + vid.title}">
                     <img th:if="${vid.poster != null and vid.poster.startsWith('http')}"
-                         th:src="${vid.poster}" th:alt="${vid.title}">
+                         th:src="${vid.poster}" th:alt="${vid.title}" loading="lazy">
                     <img th:unless="${vid.poster != null and vid.poster.startsWith('http')}"
-                         th:src="@{/image(fname=${vid.poster})}" th:alt="${vid.title}"
+                         th:src="@{/image(fname=${vid.poster})}" th:alt="${vid.title}" loading="lazy"
                          onerror="this.onerror=null;this.src='/images/avatar-placeholder.svg';">
+                    <span class="vh-play-overlay" aria-hidden="true"><i class="fa fa-play ms-1"></i></span>
+                    <span th:if="${vid.youtubeVideo}" class="badge bg-danger position-absolute top-0 end-0 m-2 shadow-sm" style="z-index:2;">
+                        <i class="fa-brands fa-youtube me-1" aria-hidden="true"></i>YouTube
+                    </span>
+                    <span th:unless="${vid.youtubeVideo}" class="badge bg-dark bg-opacity-75 position-absolute top-0 end-0 m-2 shadow-sm" style="z-index:2;">
+                        <i class="fa fa-film me-1" aria-hidden="true"></i>MP4
+                    </span>
                 </a>
                 <div class="p-3 d-flex flex-column flex-grow-1">
-                    <a th:href="@{/video/detail(id=${vid.videoId})}" class="fw-bold text-dark text-decoration-none mb-2"
-                       style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:42px;line-height:1.35;"
-                       th:title="${vid.title}" th:text="${vid.title}">Title</a>
-                    <p class="small text-muted mb-3" style="height: 38px; overflow: hidden; line-height: 1.4;"
+                    <h2 class="h6 fw-bold mb-2">
+                        <a th:href="@{/video/detail(id=${vid.videoId})}" class="vh-video-title-link"
+                           th:title="${vid.title}" th:text="${vid.title}">Title</a>
+                    </h2>
+                    <p class="small text-muted mb-3 vh-line-clamp-2" style="min-height: 38px; line-height: 1.4;"
                        th:text="${vid.description}">Mô tả</p>
                     <div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top">
-                        <span class="small text-muted vh-tabular"><i class="fa fa-eye me-1"></i> [[${vid.views}]]</span>
+                        <span class="small text-muted vh-tabular"><i class="fa fa-eye me-1" aria-hidden="true"></i> [[${vid.views}]]</span>
                         <div class="d-flex align-items-center gap-1">
                             <a th:href="@{/video/detail(id=${vid.videoId})}" class="btn btn-sm vh-btn-rose rounded-pill px-3">
-                                <i class="fa fa-play me-1"></i> Xem
+                                <i class="fa fa-play me-1" aria-hidden="true"></i> Xem
                             </a>
                             <th:block th:if="${session.account != null and ((vid.user != null and session.account.id == vid.user.id) or session.account.roleid == 1)}">
-                                <a th:href="@{/video/edit(id=${vid.videoId})}" class="btn btn-sm btn-outline-primary vh-icon-btn" title="Chỉnh sửa video">
-                                    <i class="fa fa-edit"></i>
+                                <a th:href="@{/video/edit(id=${vid.videoId})}" class="btn btn-sm btn-outline-primary vh-icon-btn"
+                                   title="Chỉnh sửa video" th:attr="aria-label=${'Chỉnh sửa video ' + vid.title}">
+                                    <i class="fa fa-edit" aria-hidden="true"></i>
                                 </a>
                                 <a th:href="@{/video/delete(id=${vid.videoId})}" class="btn btn-sm btn-outline-danger vh-icon-btn"
-                                   onclick="return confirm('Bạn chắc chắn muốn xóa video này?');" title="Xóa video">
-                                    <i class="fa fa-trash"></i>
+                                   title="Xóa video" th:attr="aria-label=${'Xóa video ' + vid.title}"
+                                   data-vh-confirm="Bạn chắc chắn muốn xóa video này?">
+                                    <i class="fa fa-trash" aria-hidden="true"></i>
                                 </a>
                             </th:block>
                         </div>

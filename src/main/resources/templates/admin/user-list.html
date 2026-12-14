@@ -125,14 +125,16 @@
                             <span th:unless="${u.status == 1}" class="vh-badge vh-badge-slate">Chưa kích hoạt</span>
                         </td>
                         <td class="text-end">
-                            <a th:href="@{/admin/users/edit/{id}(id=${u.id})}" class="btn btn-sm btn-outline-primary vh-icon-btn me-1" title="Sửa">
-                                <i class="fa fa-pencil"></i>
+                            <a th:href="@{/admin/users/edit/{id}(id=${u.id})}" class="btn btn-sm btn-outline-primary vh-icon-btn me-1"
+                               title="Sửa tài khoản" th:attr="aria-label=${'Sửa tài khoản ' + u.username}">
+                                <i class="fa fa-pencil" aria-hidden="true"></i>
                             </a>
                             <a th:if="${session.account != null and session.account.id != u.id}"
                                th:href="@{/admin/users/delete/{id}(id=${u.id})}"
-                               class="btn btn-sm btn-outline-danger vh-icon-btn" title="Xóa"
-                               onclick="return confirm('Bạn chắc chắn muốn xóa tài khoản này?');">
-                                <i class="fa fa-trash"></i>
+                               class="btn btn-sm btn-outline-danger vh-icon-btn" title="Xóa tài khoản"
+                               th:attr="aria-label=${'Xóa tài khoản ' + u.username}"
+                               data-vh-confirm="Bạn chắc chắn muốn xóa tài khoản này?">
+                                <i class="fa fa-trash" aria-hidden="true"></i>
                             </a>
                         </td>
                     </tr>

@@ -2,49 +2,56 @@
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{layouts/layout-simple :: head('Đăng nhập')}"></head>
 <body class="d-flex flex-column min-vh-100">
+    <a href="#main-content" class="vh-skip-link">Chuyển đến nội dung chính</a>
     <header th:replace="~{fragments/header :: header}"></header>
 
-    <main class="vh-auth-stage flex-grow-1 d-flex align-items-center justify-content-center p-3 p-md-4">
-        <div class="card vh-auth-card border-0" style="width: 100%; max-width: 420px;">
+    <main id="main-content" tabindex="-1" class="vh-auth-stage flex-grow-1 d-flex align-items-center justify-content-center p-3 p-md-4">
+        <div class="card vh-auth-card border-0" style="width: 100%; max-width: 440px;">
             <div class="card-body p-4 p-md-5">
                 <div class="text-center mb-4">
                     <div class="vh-title-icon vh-icon-indigo mx-auto mb-3" style="width:54px;height:54px;font-size:1.4rem;">
-                        <i class="fa fa-play-circle"></i>
+                        <i class="fa fa-play-circle" aria-hidden="true"></i>
                     </div>
-                    <h4 class="fw-bold mb-1">Đăng Nhập Hệ Thống</h4>
+                    <h1 class="h4 fw-bold mb-1">Đăng Nhập Hệ Thống</h1>
                     <p class="text-muted small mb-0">Đăng nhập bằng Email (Spring Security 7)</p>
                 </div>
 
-                <div class="alert alert-danger py-2 mb-3 small border-0" th:if="${param.error}">
-                    <i class="fa fa-exclamation-circle me-1"></i> Email hoặc mật khẩu không đúng (hoặc tài khoản chưa được kích hoạt).
+                <div class="alert alert-danger py-2 mb-3 small border-0" role="alert" th:if="${param.error}">
+                    <i class="fa fa-exclamation-circle me-1" aria-hidden="true"></i> Email hoặc mật khẩu không đúng (hoặc tài khoản chưa được kích hoạt).
                 </div>
-                <div class="alert alert-success py-2 mb-3 small border-0" th:if="${param.verified}">
-                    <i class="fa fa-check-circle me-1"></i> Xác thực tài khoản thành công. Hãy đăng nhập.
+                <div class="alert alert-success py-2 mb-3 small border-0" role="status" th:if="${param.verified}">
+                    <i class="fa fa-check-circle me-1" aria-hidden="true"></i> Xác thực tài khoản thành công. Hãy đăng nhập.
                 </div>
-                <div class="alert alert-success py-2 mb-3 small border-0" th:if="${param.reset}">
-                    <i class="fa fa-check-circle me-1"></i> Đổi mật khẩu thành công. Hãy đăng nhập.
+                <div class="alert alert-success py-2 mb-3 small border-0" role="status" th:if="${param.reset}">
+                    <i class="fa fa-check-circle me-1" aria-hidden="true"></i> Đổi mật khẩu thành công. Hãy đăng nhập.
                 </div>
-                <div class="alert alert-success py-2 mb-3 small border-0" th:if="${param.logout}">
-                    <i class="fa fa-sign-out-alt me-1"></i> Bạn đã đăng xuất thành công.
+                <div class="alert alert-success py-2 mb-3 small border-0" role="status" th:if="${param.logout}">
+                    <i class="fa fa-sign-out-alt me-1" aria-hidden="true"></i> Bạn đã đăng xuất thành công.
                 </div>
-                <div class="alert alert-danger py-2 mb-3 small border-0" th:if="${alert != null}">
-                    <i class="fa fa-exclamation-circle me-1"></i> [[${alert}]]
+                <div class="alert alert-danger py-2 mb-3 small border-0" role="alert" th:if="${alert != null}">
+                    <i class="fa fa-exclamation-circle me-1" aria-hidden="true"></i> [[${alert}]]
                 </div>
 
                 <form th:action="@{/login}" method="post">
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold text-secondary">Email</label>
+                        <label for="loginEmail" class="form-label small fw-semibold text-secondary">Email</label>
                         <div class="input-group">
-                            <span class="input-group-text bg-light text-muted"><i class="fa fa-envelope"></i></span>
-                            <input type="email" id="loginEmail" name="email" class="form-control" placeholder="Nhập địa chỉ email" required autofocus>
+                            <span class="input-group-text bg-light text-muted"><i class="fa fa-envelope" aria-hidden="true"></i></span>
+                            <input type="email" id="loginEmail" name="email" class="form-control" autocomplete="email"
+                                   placeholder="Nhập địa chỉ email" required autofocus>
                         </div>
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold text-secondary">Mật khẩu</label>
+                        <label for="loginPassword" class="form-label small fw-semibold text-secondary">Mật khẩu</label>
                         <div class="input-group">
-                            <span class="input-group-text bg-light text-muted"><i class="fa fa-lock"></i></span>
-                            <input type="password" id="loginPassword" name="password" class="form-control" placeholder="Nhập mật khẩu" required>
+                            <span class="input-group-text bg-light text-muted"><i class="fa fa-lock" aria-hidden="true"></i></span>
+                            <input type="password" id="loginPassword" name="password" class="form-control" autocomplete="current-password"
+                                   placeholder="Nhập mật khẩu" required>
+                            <button class="btn btn-outline-secondary" type="button" data-vh-toggle-password="loginPassword"
+                                    aria-label="Hiện mật khẩu" aria-pressed="false">
+                                <i class="fa fa-eye" aria-hidden="true"></i>
+                            </button>
                         </div>
                     </div>
 
@@ -53,7 +60,7 @@
                     </div>
 
                     <button type="submit" id="loginSubmitBtn" class="btn btn-primary rounded-pill w-100 py-2 fw-semibold mb-3">
-                        <i class="fa fa-sign-in-alt me-1"></i> Đăng nhập
+                        <i class="fa fa-sign-in-alt me-1" aria-hidden="true"></i> Đăng nhập
                     </button>
 
                     <div class="text-center small text-muted">
@@ -62,29 +69,29 @@
 
                     <div class="border-top pt-3 mt-3">
                         <div class="small fw-semibold text-secondary mb-2 text-center">
-                            <i class="fa fa-key me-1 text-primary"></i> Tài khoản test nhanh (bấm để tự điền)
+                            <i class="fa fa-key me-1 text-primary" aria-hidden="true"></i> Tài khoản test nhanh (bấm để tự điền)
                         </div>
                         <div class="d-grid gap-2">
                             <button type="button"
-                                    class="btn btn-sm btn-outline-danger d-flex justify-content-between align-items-center px-3"
+                                    class="btn btn-sm vh-demo-account-btn d-flex justify-content-between align-items-center"
                                     onclick="fillTestAccount('admin@videohub.vn', '123456')">
                                 <span><span class="badge bg-danger me-2">ADMIN</span><code>admin@videohub.vn</code></span>
-                                <small class="text-muted">123456</small>
+                                <small class="text-muted vh-mono">123456</small>
                             </button>
                             <button type="button"
-                                    class="btn btn-sm btn-outline-warning text-dark d-flex justify-content-between align-items-center px-3"
+                                    class="btn btn-sm vh-demo-account-btn d-flex justify-content-between align-items-center"
                                     onclick="fillTestAccount('manager01@videohub.vn', '123456')">
                                 <span><span class="badge bg-warning text-dark me-2">MANAGER</span><code>manager01@videohub.vn</code></span>
-                                <small class="text-muted">123456</small>
+                                <small class="text-muted vh-mono">123456</small>
                             </button>
                             <button type="button"
-                                    class="btn btn-sm btn-outline-primary d-flex justify-content-between align-items-center px-3"
+                                    class="btn btn-sm vh-demo-account-btn d-flex justify-content-between align-items-center"
                                     onclick="fillTestAccount('user01@gmail.com', '123456')">
                                 <span><span class="badge bg-primary me-2">USER</span><code>user01@gmail.com</code></span>
-                                <small class="text-muted">123456</small>
+                                <small class="text-muted vh-mono">123456</small>
                             </button>
                         </div>
-                        <div id="testFillNotice" class="small text-success text-center mt-2 d-none"></div>
+                        <div id="testFillNotice" class="small text-success text-center mt-2 d-none" role="status" aria-live="polite"></div>
                     </div>
                 </form>
             </div>
@@ -93,6 +100,7 @@
 
     <footer th:replace="~{fragments/footer :: footer}"></footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/videohub-ui.js}" defer></script>
     <script>
         function fillTestAccount(email, password) {
             const eInput = document.getElementById('loginEmail');
